@@ -9,19 +9,22 @@
 
 using namespace std;
 
-vector<Deck> loadCards(string fileName) {
+vector<Card> loadCards(string fileName) {
     vector<Card> cards;
     ifstream inFile(fileName);
     string line;
 while (getline(inFile, line)) {
-    cout << line << endl;
+    if(line == "")
+        continue;
     stringstream parts(line);
     Card c;
     string nrevText;
     string dueText;
     getline(parts, c.subj, '|');
-    getline(parts, c.answer, '|');
     getline(parts, c.q, '|');
+    getline(parts, c.answer, '|');
+    getline(parts, nrevText, '|');
+    getline(parts, dueText, '|');
     c.nrev = stoi(nrevText);
     c.due=stoi(dueText);
     cards.push_back(c);
@@ -29,64 +32,56 @@ while (getline(inFile, line)) {
 return cards;
 }
 
-int findDeck(const vector<Deck>& decks, string chapter){
-    return -1;
+void save(const vector<Card>& cards, string fileName)
+{
+    ofstream outFile(fileName);
+    for (const Card& c: cards)
+    outFile << c.subj << "|" << c.q << "|"
+            << c.answer << "|" << c.nrev << "|" <<c.due << endl;
 }
 
-//searcch the array to find and update , in a file
+void printd(const vector<Card>& cards) {
+    for (const Card& c:cards)
+    cout << c.subj << "|" << c.q << "|" << c.answer << "|"
+        << c.nrev << "|" << c.due << endl;
+}
 
 
-// function for input and output data
-// save file too
-//write and read files
-//get line to read
-void printd(const vector<Deck>& decks) {
-    for (const Deck& d: decks) {
-        cout << d.name << ")" << d.chapter << "   " << d.number << endl;
+void study(vector<Card> &cards)
+{
+    int day = today().dayssince2000();
+    for (Card& c:cards) {
+        if(c.due <= day)
+            {
+                string answer;
+                cout << c.subj << ")" << c.q << "\n"
+                    << "Your answer: ";
+                getline(cin, answer);
+                if (answer == c.answer)
+                {
+                    cout << "Correct \n";
+                   c.nrev = c.nrev * 2 + 1;
+                } else {
+                    cout << "Incorrect, answer was: "
+                        << c.answer  << endl;
+                    c.nrev = 1;
+                }
+                c.due = day + c.nrev;
+                cout << "Next review in " << c.nrev << "days \n\n";
+        }
     }
 }
 
-void save(const vector<Deck>& decks, string filename) {
-    ofstream outFile(filename);
-    for (const Deck& d:decks)
-    outFile << d.name << "|" << d.number << "|" << d.chapter << endl;
-}
 
-
-case  1:
-    printd(decks);
-    break;
-case 2: {
-    string chapter;
-    cout << "Chapter: ";
-    getline(cin,chapter);
-    int i = findDeck(decks, chapter);
-    if (i==-1)
-        cout << "No existing file, press N to create one";
-    else
-        cout << decks[i].name << " - "
-             << decks[i].chapter << ")"
-             << decks[i].number << " \n";
-    break;
-}
-case 3: {
-    string chapter;
-    cout << "chapter:  ";
-    getline(cin, chapter);
-    int i = findDeck(decks, chapter);
-    if (i==-1)
-        cout << "No existing file, press N to create one";
-    else {
-        cout << "Number of cards: ";
-        cin >> decks[i].number;
-        cout << "Updated\n\n";
-    }
-    break;
-}
-case 4:
-    save(decks, "decks.txt");
-    cout <<"Saved \n";
-    break;
-default: break;
-}
+void addCard(vector<Card> &cards)
+{
+    Card c;
+    cout << "Subject: ";
+    getline(cin, c.subj);
+    cout << "Question: ";
+    getline(cin, c.q);
+    cout <<"Answer:";
+    getline(cin, c.answer);
+    cards.push_back(c);
+    cout <<"Added successfully\n";
 }

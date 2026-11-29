@@ -12,9 +12,9 @@ int main()
     cout <<"----study----" << today().text() << endl
          << "Found" << cards.size() << "cards \n";
 
-    int menu;
+    int menu = 1;
     while (menu !=0) {
-        cout << "Choose: \n 1.Show \n 2.Update \n 4. Save and quite \n";
+        cout << "Choose: \n 1.Show \n 2.Study 3.Add a card  \n 0. Save and quite \n";
         cin >> menu;
         cin.ignore(1000, '\n');
     // menu driven

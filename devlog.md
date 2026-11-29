@@ -1,6 +1,55 @@
+
+
+
+plan: write devlog 15 min
+code 1h
+write devlog 30 min _ read me 
+code 30 min
+write delog 15 min
+
+4h 
+first hour:  
 The aim of this project is to make a "utility box" to help with studying.
-Currently i started with the skeeleton of the main menu, and followed exercice 7 of this book,
-in the goal of making it for the deck, and to read write files, learnt this by reading the pages from  to...
+Currently i started with the skeleton of the main menu, and followed exercice 7 of this book, D. S. Malik, C++ Programming: From Problem Analysis to Program Design, 8th edition
 
+in the goal of making it for the deck, and to read write files, learnt this by reading the pages from ch 3 to ch5 
+i have built a way to save  adn read files, 
 
-in the next hour i did :
+main.cpp :  ch, 3,4,5.
+created the structure of how the the menu will look like, took the code from my last c++ project "chesstrainer"
+and changed it.
+- used the switch, case and break. 
+- the menu has 1 show the cards, 2. update the vards, and 3 saving and quitting the program.
+study.cpp:
+- creat the vector to mae the cards be read and written from "decks.txt" file
+- being able tp seperate that text into the different known "domains" of the struct i.e the name etc.
+- returning cards from that 
+
+second hour: 
+ch8, ch3, ch6
+score.cpp:
+get the score, 
+then the score is ranked and given a grade from A-F
+
+score.h:
+the struct of the card 
+the vector and the save, study, addcard functions.
+
+third hour:
+date.h: ch10, ch11 of the book for this hour.
+created the class for the date, being in the format of day/months/year
+time.cpp:
+program getting the date, 
+making sure the months and days are correct, number are correct
+making sur ethe date actually exist, taking into account leap years, days in a specific months,
+counts how many days from 2000, to calculate if the date is the same and/or how many days left 
+operator.cpp:
+copied from the book and to be used later..
+fourth hour
+deck.cpp: 
+made the search from the book p
+had the class for deck but i think i'll opt to keeping just the vector as its simpler.
+
+fifth hour:
+also made efficiencies and made the code more seamless made sure everything works;
+setting up the github and the repo, the devlogs and the beggining of the readme, i had forgotten to do those.

@@ -19,7 +19,8 @@ struct Card
 };
 
 vector<Card> loadCards(string fileName);
-void save(const vector<Card>& cards, string fileNmae);
+void save(const vector<Card>& cards, string fileName);
+void printd(const vector<Card>& cards);
 void study(vector<Card>& cards);
 void addCard(vector<Card>& cards);
 

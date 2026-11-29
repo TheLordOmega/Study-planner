@@ -89,6 +89,23 @@ string Date::text() const
         return result;
 }
 
+Date Date::operator+(int days) const {
+    Date tempDate;
+    tempDate = adddays(days);
+    return tempDate;
+}
+bool Date::operator==(const Date& date) const
+{
+    return (dDay == date.dDay && dMonth == date.dMonth
+        && dYear == date.dYear);
+}
+
+ostream& operator << (ostream& osObject, const Date& date)
+{
+    osObject << date.text();
+    return osObject;
+}
+
 
 Date today()
 {

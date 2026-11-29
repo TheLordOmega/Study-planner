@@ -1,9 +1,10 @@
 #ifndef score_h
 #define score_h
 
+#include <ostream>
 #include <string>
 #include <vector>
-
+#include  <iostream>
 
 using namespace std;
 
@@ -18,10 +19,18 @@ struct Card
     int due= 0;
 };
 
+ostream& operator<< (ostream&, const Card &);
 vector<Card> loadCards(string fileName);
 void save(const vector<Card>& cards, string fileName);
 void printd(const vector<Card>& cards);
 void study(vector<Card>& cards);
 void addCard(vector<Card>& cards);
+
+void sortCards(vector<Card>& list);
+
+int findCard( const vector<Card>& list, string searchItem);
+void deleteCard(vector<Card>& cards);
+
+int largestGap(const vector<Card>& list, int lowerIndex, int upperIndex);
 
 #endif

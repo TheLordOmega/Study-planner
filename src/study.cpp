@@ -32,6 +32,12 @@ while (getline(inFile, line)) {
 return cards;
 }
 
+ostream& operator<< (ostream&& osObject, const Card& card)
+{
+    osObject << card.subj << ")"<< card.q;
+    return osObject;
+}
+
 void save(const vector<Card>& cards, string fileName)
 {
     ofstream outFile(fileName);
@@ -41,9 +47,16 @@ void save(const vector<Card>& cards, string fileName)
 }
 
 void printd(const vector<Card>& cards) {
-    for (const Card& c:cards)
-    cout << c.subj << "|" << c.q << "|" << c.answer << "|"
-        << c.nrev << "|" << c.due << endl;
+    for (const Card& c:cards) {
+    string due.text() = Date(1, 1, 2000) + c.due;
+    cout << c << "\n";
+    if (due == today())
+        cout << "<- today!" << endl;
+    }
+}
+
+void prirntd(const vector<Card> &cards) {
+
 }
 
 
@@ -67,7 +80,7 @@ void study(vector<Card> &cards)
                     c.nrev = 1;
                 }
                 c.due = day + c.nrev;
-                cout << "Next review in " << c.nrev << "days \n\n";
+                cout << "Next review in " << c.nrev << "days " << (today() + c.nrev).text() << "\n\n";
         }
     }
 }

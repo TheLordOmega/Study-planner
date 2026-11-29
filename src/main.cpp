@@ -11,16 +11,19 @@ int main()
     vector<Card> cards = loadCards("cards.txt");
     cout <<"----study----" << today().text() << endl
          << "Found" << cards.size() << "cards \n";
+    if (cards.size() > 0)
+        cout << "Longest gap: " << largestGap(cards, 0, cards.size() -1) << " days\n";
 
     int menu = 1;
     while (menu !=0) {
-        cout << "Choose: \n 1.Show \n 2.Study 3.Add a card  \n 0. Save and quite \n";
+        cout << "Choose: \n 1.Show \n 2.Study 3.Add a card  4.Delet a Card  \n 0. Save and quite \n";
         cin >> menu;
         cin.ignore(1000, '\n');
     // menu driven
     switch(menu)
     {
     case 1:
+        sortCards(cards);
         printd(cards);
     break;
         case 2:
@@ -28,7 +31,11 @@ int main()
         case 3:
     addCard(cards);
         break;
+    case 4:
+        deleteCard(cards);
+        break;
     case 0:
+        sortCards(cards);
         save(cards, "cards.txt");
         cout << "Saved\n ";
         break;

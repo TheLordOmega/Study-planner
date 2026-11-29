@@ -53,3 +53,10 @@ had the class for deck but i think i'll opt to keeping just the vector as its si
 fifth hour:
 also made efficiencies and made the code more seamless made sure everything works;
 setting up the github and the repo, the devlogs and the beggining of the readme, i had forgotten to do those.
+
+
+devlog n2:
+
+- started correcting more errors i had , and decided to replace the code with simpler versions for the search
+- i will now implement a few more features such as : 
+-

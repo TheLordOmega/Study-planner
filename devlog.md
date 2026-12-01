@@ -65,3 +65,6 @@ devlog n2:
 - those were implemented with the help of chapters 7, 15, 18, 18 of the book;
 
 devlog n3:
+cleaned up everything
+ did pointers, links, queues and replace some fo the old code, finished the sorting , recuesion,search correctly
+ ch 7, 15, 18, 18, 19

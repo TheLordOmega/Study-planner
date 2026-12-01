@@ -57,6 +57,11 @@ setting up the github and the repo, the devlogs and the beggining of the readme,
 
 devlog n2:
 
-- started correcting more errors i had , and decided to replace the code with simpler versions for the search
-- i will now implement a few more features such as : 
--
+- started correcting more errors i had , and decided to replace the code with simpler versions for the search for around 30 min
+- i implemented  multiple programs: 
+- a sorting program for the cards,
+- a search feature for the cards
+- a recursion feature for the cards;
+- those were implemented with the help of chapters 7, 15, 18, 18 of the book;
+
+devlog n3:

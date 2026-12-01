@@ -32,9 +32,9 @@ while (getline(inFile, line)) {
 return cards;
 }
 
-ostream& operator<< (ostream&& osObject, const Card& card)
+ostream& operator<< (ostream& osObject, const Card& card)
 {
-    osObject << card.subj << ")"<< card.q;
+    osObject << card.subj << ") "<< card.q;
     return osObject;
 }
 
@@ -48,21 +48,18 @@ void save(const vector<Card>& cards, string fileName)
 
 void printd(const vector<Card>& cards) {
     for (const Card& c:cards) {
-    string due.text() = Date(1, 1, 2000) + c.due;
+    Date due = Date(1, 1, 2000) + c.due;
     cout << c << "\n";
     if (due == today())
         cout << "<- today!" << endl;
     }
 }
 
-void prirntd(const vector<Card> &cards) {
-
-}
-
 
 void study(vector<Card> &cards)
 {
     int day = today().dayssince2000();
+    CardQueue wrong;
     for (Card& c:cards) {
         if(c.due <= day)
             {
@@ -80,8 +77,20 @@ void study(vector<Card> &cards)
                     c.nrev = 1;
                 }
                 c.due = day + c.nrev;
-                cout << "Next review in " << c.nrev << "days " << (today() + c.nrev).text() << "\n\n";
+                cout << "Next review in " << c.nrev << "days " << (today() + c.nrev) << "\n\n";
         }
+    }
+    if (!wrong.isEmptyQueue())
+        cout << "Second try \n";
+    while (!wrong.isEmptyQueue())
+    {
+        string again;
+        cout << wrong.front() -> q << "\n Your answer:";
+        getline(cin, again);
+        if (again == wrong.front() -> answer)
+            cout <<"Correct \n\n";
+        else cout << "Answer: " << wrong.front()->answer << "\n\n";
+        wrong.deleteQueue();
     }
 }
 

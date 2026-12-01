@@ -1,4 +1,6 @@
-int largestGap (const int vector<Card>& list, int lowerIndex, int upperIndex)
+#include "../score.h"
+
+int largestGap (const vector<Card>& list, int lowerIndex, int upperIndex)
 {
     int max;
     if (lowerIndex== upperIndex)

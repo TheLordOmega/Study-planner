@@ -16,7 +16,7 @@ int main()
 
     int menu = 1;
     while (menu !=0) {
-        cout << "Choose: \n 1.Show \n 2.Study 3.Add a card  4.Delet a Card  \n 0. Save and quite \n";
+        cout << "Choose: \n 1.Show \n 2.Study \n  3.Add a card  \n 4.Delete a Card \n 5.Edit a card \n 0. Save and quite \n";
         cin >> menu;
         cin.ignore(1000, '\n');
     // menu driven
@@ -28,11 +28,15 @@ int main()
     break;
         case 2:
     study(cards);
+    break;
         case 3:
     addCard(cards);
         break;
     case 4:
         deleteCard(cards);
+        break;
+    case 5:
+        editCard(cards);
         break;
     case 0:
         sortCards(cards);

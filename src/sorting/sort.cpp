@@ -1,5 +1,5 @@
 #include <iostream>
-#include "score.h"
+#include "../score.h"
 
 void sortCards (vector<Card>& list)
 {

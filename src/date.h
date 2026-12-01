@@ -7,7 +7,7 @@
 using namespace std;
 class Date
 {
-    friend ostream& operator << (ostream, const Date &);
+    friend ostream& operator << (ostream&, const Date &);
 
     public :
         Date(int day = 1, int month = 1, int year = 2000);
@@ -20,10 +20,7 @@ class Date
         string text() const;
 
         Date operator+(int days) const;
-        Date operator*(const Date&) const;
-
         bool operator ==(const Date&) const;
-        bool operator!= (const Date&) const;
 
 
 

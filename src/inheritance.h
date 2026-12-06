@@ -1,10 +1,10 @@
 #ifndef exam_h
 #define exam_h
 #include "date.h"
-#include <istream>
-#include <ostream>
-#include <stdexcept>
+#include <iostream>
+#include <ratio>
 #include <string>
+#include <vector>
 
 
 class examType: public Date
@@ -21,19 +21,11 @@ class examType: public Date
     private:
         string subj;
 };
+
+void showExam(const vector<examType>& exam);
+void addExam(vector<examType>& exam);
+vector<examType> loadexam(string fileName);
+void saveexam(const vector<examType>& exams, string fileName);
+void callPrint(const Date& d);
+void sortExams(vector<examType>& list);
 #endif
-
-
-
-ostream& operator << (ostream& osObject, const examType& exam)
-{
-    osObject << exam.subj << " "
-             << exam.Date::text();
-    return osObject;
-}
-
-istream& operator>> (istream& isObject, examType& exam, int day = 1 ,  int month = 1 , int year = 2000)
-{
-    isObject >> exam.subj >> day >> "/" >> month >> "/" >> year;
-    return isObject;
-}

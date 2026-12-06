@@ -27,6 +27,8 @@ void  deleteCard(vector<Card>& cards)
     int i = findCard(cards, question);
     if ( i== -1)
         cout << "not found \n";
-    else cards.erase(cards.begin() + i);
+    else {
+        cards.erase(cards.begin() + i);
         cout << "Deleted\n";
+    }
 }

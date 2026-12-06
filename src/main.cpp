@@ -5,7 +5,7 @@
 #include <vector>
 
 #include "inheritance.h"
-
+#include "sorting/sort.h"
 
 
 using namespace std;
@@ -13,18 +13,26 @@ using namespace std;
 int main()
 {
     vector<Card> cards = loadCards("cards.txt");
+    vector<examType> exam  = loadexam("exam.txt");
+    selsort(exam);
+
+    if (exam.size() > 0) {
+        cout << "Next exam: ";
+        callPrint(exam[0]);
+        cout << endl;
+    }
+
     cout <<"----study----" << today().text() << endl
          << "Found" << cards.size() << "cards \n";
     if (cards.size() > 0)
         cout << "Longest gap: " << largestGap(cards, 0, cards.size() -1) << " days\n";
-
-
-    vector<examType> exam;
-
+    cout << "Today: " ;
+    callPrint(today()) ;
+    cout << endl;
 
     int menu = 1;
     while (menu !=0) {
-        cout << "Choose: \n 1.Show \n 2.Study \n  3.Add a card  \n 4.Delete a Card \n 5.Edit a card \n 0. Save and quite \n";
+        cout << "Choose: \n 1.Show \n 2.Study \n  3.Add a card  \n 4.Delete a Card \n 5.Edit a card \n 6.Exams \n Add an exam \n 8.Show by subject 0. Save and quite \n";
         cin >> menu;
         cin.ignore(1000, '\n');
     // menu driven
@@ -46,9 +54,23 @@ int main()
     case 5:
         editCard(cards);
         break;
+    case 6:
+        showExam(exam);
+        break;
+    case 7:
+        addExam(exam);
+        break;
+    case 8:
+    {
+        vector<Card> bySubject =cards;
+        selsort(bySubject);
+        printd(bySubject);
+        break;
+    }
     case 0:
         sortCards(cards);
         save(cards, "cards.txt");
+        saveexam(exam, "exam.txt");
         cout << "Saved\n ";
         break;
         }

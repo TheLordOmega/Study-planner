@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -5,6 +6,7 @@
 #include <sstream>
 #include "score.h"
 #include "date.h"
+#include "sorting/sort.h"
 
 
 using namespace std;
@@ -76,6 +78,7 @@ void study(vector<Card> &cards)
                         << c.answer  << endl;
                     c.nrev = 1;
                 }
+                wrong.addQueue(&c);
                 c.due = day + c.nrev;
                 cout << "Next review in " << c.nrev << "days " << (today() + c.nrev) << "\n\n";
         }
@@ -102,8 +105,23 @@ void addCard(vector<Card> &cards)
     getline(cin, c.subj);
     cout << "Question: ";
     getline(cin, c.q);
+
+    vector<string> questions;
+    for (const Card& old: cards)
+        questions.push_back(old.q);
+    selsort(questions);
+    if (binarySearch(questions, c.q) != -1){
+        cout << "You already have this card \n";
+        return;
+    }
     cout <<"Answer:";
     getline(cin, c.answer);
     cards.push_back(c);
     cout <<"Added successfully\n";
+}
+
+
+bool operator< (const Card& a , const Card& b)
+{
+    return a.subj < b.subj;
 }

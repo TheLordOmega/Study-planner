@@ -13,7 +13,7 @@ void editCard(vector<Card>& cards) {
         return;
     }
     Card* cardPtr;
-    cardPtr = &cards[1];
+    cardPtr = &cards[i];
     cout << "Old answer: " << cardPtr -> answer << "\nNew answer:";
     getline(cin, cardPtr -> answer);
     cout << "Changed\n";

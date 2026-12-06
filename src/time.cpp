@@ -113,3 +113,8 @@ Date today()
     tm* local = localtime(&now);
     return Date ( local -> tm_mday , local -> tm_mon + 1, local -> tm_year + 1900);
 }
+
+
+bool Date::operator<(const Date& date) const {
+    return dayssince2000() < date.dayssince2000();
+};

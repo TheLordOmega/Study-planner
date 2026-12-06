@@ -1,5 +1,7 @@
+#include "sort.h"
 #include <iostream>
 #include "../score.h"
+#include "sort.h"
 
 void sortCards (vector<Card>& list)
 {

@@ -81,3 +81,13 @@ started by cleaning up and making sure everything works from last week, and made
 
 made two new files inheritance.h, inheritance.cpp that are used to track when exams are, what subject is the exam in.
 i made this based on the cpp book, espiecially chapter 13 of the book (the same book as last week : D. S. Malik, C++ Programming: From Problem Analysis to Program Design, 8th edition)
+
+my plan for this week  is to implement the exam features, undo, a timer for the flashcards before the time is up, sorting, and a more detailled planner overall.
+
+
+devlog n2:
+
+added multiple features, and implemnted the inheritance programs with the rest.
+
+features added now:
+followed chapter (and pages ... )

@@ -1,4 +1,5 @@
 #include "../score.h"
+#include "sort.h"
 
 int largestGap (const vector<Card>& list, int lowerIndex, int upperIndex)
 {
@@ -8,8 +9,10 @@ int largestGap (const vector<Card>& list, int lowerIndex, int upperIndex)
     else
     {
         max = largestGap(list, lowerIndex+ 1, upperIndex);
-        if (list[lowerIndex].nrev >=max)
-            return list[lowerIndex].nrev;
-        else return max;
+        //if (list[lowerIndex].nrev >=max)
+            //return list[lowerIndex].nrev;
+            //else return max;
+            //
+        return larger(list[lowerIndex].nrev, max);
     };
 }

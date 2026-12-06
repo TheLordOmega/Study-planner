@@ -56,5 +56,8 @@ void deleteCard(vector<Card>& cards);
 int largestGap(const vector<Card>& list, int lowerIndex, int upperIndex);
 void editCard(vector<Card>& cards);
 
+bool operator< (const Card&, const Card&);
+
+
 
 #endif

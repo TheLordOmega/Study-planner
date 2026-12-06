@@ -17,11 +17,12 @@ class Date
         void nextday();
         Date adddays( int days) const;
         int dayssince2000() const;
-        string text() const;
+        virtual string text() const;
 
         Date operator+(int days) const;
         bool operator ==(const Date&) const;
 
+        bool operator<(const Date& date) const;
 
 
     private:

@@ -6,6 +6,7 @@
 
 #include "inheritance.h"
 #include "sorting/sort.h"
+#include "stats.h"
 
 
 using namespace std;
@@ -15,6 +16,8 @@ int main()
     vector<Card> cards = loadCards("cards.txt");
     vector<examType> exam  = loadexam("exam.txt");
     selsort(exam);
+    stackType<Card> deleted(50);
+    deleteCard(cards, deleted);
 
     if (exam.size() > 0) {
         cout << "Next exam: ";
@@ -32,7 +35,7 @@ int main()
 
     int menu = 1;
     while (menu !=0) {
-        cout << "Choose: \n 1.Show \n 2.Study \n  3.Add a card  \n 4.Delete a Card \n 5.Edit a card \n 6.Exams \n Add an exam \n 8.Show by subject 0. Save and quite \n";
+        cout << "Choose: \n 1.Show \n 2.Study \n  3.Add a card  \n 4.Delete a Card \n 5.Edit a card \n 6.Exams \n Add an exam \n 8.Show by subject \n 9. Undo Delete \n 0. Save and quite \n";
         cin >> menu;
         cin.ignore(1000, '\n');
     // menu driven
@@ -67,6 +70,18 @@ int main()
         printd(bySubject);
         break;
     }
+    case 9 :
+        undoDelete(cards, deleted);
+        break;
+    case 10:
+        focusTimer();
+        break;
+    case 11:
+        weekTable();
+        break;
+    case 12:
+        planner(exam);
+        break;
     case 0:
         sortCards(cards);
         save(cards, "cards.txt");
@@ -76,3 +91,5 @@ int main()
         }
     }
 }
+
+cout << "Streak: " << streak() << "day(s) \n";

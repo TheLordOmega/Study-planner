@@ -2,9 +2,11 @@
 #define score_h
 
 #include <ostream>
+#include <stack>
 #include <string>
 #include <vector>
 #include  <iostream>
+#include "pointers and links/stack.h"
 
 using namespace std;
 
@@ -51,13 +53,15 @@ void addCard(vector<Card>& cards);
 void sortCards(vector<Card>& list);
 
 int findCard( const vector<Card>& list, string searchItem);
-void deleteCard(vector<Card>& cards);
+void deleteCard(vector<Card>& cards, stackType<Card>& deleted);
+
+void undoDelete(vector<Card>& crds, stackType<Card>& deleted);
+
 
 int largestGap(const vector<Card>& list, int lowerIndex, int upperIndex);
 void editCard(vector<Card>& cards);
 
 bool operator< (const Card&, const Card&);
-
 
 
 #endif

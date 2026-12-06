@@ -19,7 +19,7 @@ int findCard(const vector<Card>& list, string searchItem) {
 }
 
 
-void  deleteCard(vector<Card>& cards)
+void  deleteCard(vector<Card>& cards, stackType<Card>& deleted)
 {
     string question;
     cout << "Question to delete: ";
@@ -28,7 +28,19 @@ void  deleteCard(vector<Card>& cards)
     if ( i== -1)
         cout << "not found \n";
     else {
+        deleted.push(cards[i]);
         cards.erase(cards.begin() + i);
         cout << "Deleted\n";
+    }
+}
+
+void undoDelete(vector<Card>& cards, stackType<Card>& deleted)
+{
+    if ( deleted.isEmptyStack())
+        cout << "Nothing to undo \n";
+    else {
+        cards.push_back(deleted.top());
+        deleted.pop();
+        cout << cards.back().q << "restored! \n";
     }
 }

@@ -90,4 +90,81 @@ devlog n2:
 added multiple features, and implemnted the inheritance programs with the rest.
 
 features added now:
-followed chapter (and pages ... )
+followed chapter 13 , (and pages ... )
+finished readme for now.
+
+stack.h:
+
+sort.h and sort.cpp:  sorting cards, made sure it was working
+
+inheritance.cpp and inheritance.h: 
+  - added exam feature, this lets u save a date for an exam, and a subjcet. it saved it to a file called "exam.txt" , showexam tells u how many days left using the "dayssince2000"  function from last week.
+  - sorting exams 
+  - loading and saving exams and the dates
+  - print function made this way its easier to write in main.cpp. i am debating wether i do this for everything else.
+  - 
+  sort.h
+  sorting function is bassigcallu based on length, location.
+  a binarysearch that takes in a list, here the elemnts, currently used in "study.cpp" to check if a card/ exam has already been done.
+
+  finally i have also started "stack.h" a function meant to , this has been done using mostly the book till now. this is the stack header, it is meant to be used for undo and redo features. 
+
+
+
+
+
+
+
+
+
+
+devlog:
+
+code still  based on all chapters of the malik book.
+
+stack.h: finished the stacked program and used it for undo, implemented into the main menu;  
+
+broken.h:  define a mesage for a broken date, made it into this program, 
+
+inheritance.cpp:
+made an array and matrix for the purpose
+made also a planner , including organising minutes i can study per day, and the weigth changing based on how many days
+
+
+main.cpp:
+
+menu.cpp:
+
+score.h: defining most of the new functions
+
+stats.h, stats.cpp:
+a focus timer, how many minutes to be kept, when to take break how many days after, logging everything
+
+a weekly table of how many minutes willing per day 
+a streak feature of how many days the time is followed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+plan: 
+devlog and readme - 30min
+finish code - 30min
+
+follow guide - 4h
+
+
+make ui better - 30 min
+ship and readme - 30 min

@@ -1,0 +1,20 @@
+    while (!isBroken) {
+        cout << "Enter an integer greater"
+             << "than or equal to 0 and  "
+             << "less than 100: ";
+        cin >> guess;
+        cout << endl;
+
+
+        if (guess = num) {
+            cout << "You guessed the correct"
+                 << "number. " << endl;
+            isBroken = true;
+        }
+        else if(guessed < num)
+            cout << "Your guess is lower than the "
+                 << "number \n Guess again! \n";
+        else
+            cout << "Your guess is higher than "
+                << "the number \n Guess again!\n";
+    }

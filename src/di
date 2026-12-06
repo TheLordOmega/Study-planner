@@ -28,3 +28,24 @@ case 3: {
         cin >> decks[i].number;
         cout << "Updated\n\n";
     }
+
+
+
+double rectangleType::perimeter() const
+{
+    return 2
+}
+
+void rectangleType::print() const
+{
+    cout << "l" << length
+}
+
+rectangleType::rectangletype(double l, double w)
+{
+    setDimension(l,w);
+}
+rectangleType::rectangle()
+{
+    length =0;
+}

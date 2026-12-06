@@ -1,7 +1,11 @@
 #include <iostream>
 #include "score.h"
 #include "date.h"
+#include <ratio>
 #include <vector>
+
+#include "inheritance.h"
+
 
 
 using namespace std;
@@ -13,6 +17,10 @@ int main()
          << "Found" << cards.size() << "cards \n";
     if (cards.size() > 0)
         cout << "Longest gap: " << largestGap(cards, 0, cards.size() -1) << " days\n";
+
+
+    vector<examType> exam;
+
 
     int menu = 1;
     while (menu !=0) {

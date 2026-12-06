@@ -68,3 +68,16 @@ devlog n3:
 cleaned up everything
  did pointers, links, queues and replace some fo the old code, finished the sorting , recuesion,search correctly
  ch 7, 15, 18, 18, 19
+
+
+week 2:
+
+-finish readme
+
+
+
+devlog n1:
+started by cleaning up and making sure everything works from last week, and made a draft for the Readme. (30 min)
+
+made two new files inheritance.h, inheritance.cpp that are used to track when exams are, what subject is the exam in.
+i made this based on the cpp book, espiecially chapter 13 of the book (the same book as last week : D. S. Malik, C++ Programming: From Problem Analysis to Program Design, 8th edition)

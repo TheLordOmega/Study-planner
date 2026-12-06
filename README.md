@@ -6,6 +6,21 @@ features:
 - saving
 - a review timer
 
+
+
+
+time.cpp:
+program getting the date, 
+making sure the months and days are correct, number are correct
+making sur ethe date actually exist, taking into account leap years, days in a specific months,
+counts how many days from 2000, to calculate if the date is the same and/or how many days left 
+operator.cpp:
+copied from the book and to be used later..
+fourth hour
+deck.cpp: 
+made the search from the book p
+had the class for deck but i think i'll opt to keeping just the vector as its simpler.
+
 images:
 
 how to run:

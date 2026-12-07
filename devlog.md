@@ -127,13 +127,13 @@ stack.h: finished the stacked program and used it for undo, implemented into the
 broken.h:  define a mesage for a broken date, made it into this program, 
 
 inheritance.cpp:
-made an array and matrix for the purpose
+made an array and matrix for the purpose of the weighing of the time to study, the minutes per day, based on the exam date.
+sum array adds the weights (p.536 of the book)
+with indexlargestelemt gives the biggest and most urgent weight;
+
 made also a planner , including organising minutes i can study per day, and the weigth changing based on how many days
-
-
-main.cpp:
-
-menu.cpp:
+main.cpp and menu.cpp:
+started doing submenus as the main menu started getting bloated.
 
 score.h: defining most of the new functions
 

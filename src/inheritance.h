@@ -3,6 +3,7 @@
 #include "date.h"
 #include <iostream>
 #include <ratio>
+#include <regex>
 #include <string>
 #include <vector>
 
@@ -27,5 +28,8 @@ void addExam(vector<examType>& exam);
 vector<examType> loadexam(string fileName);
 void saveexam(const vector<examType>& exams, string fileName);
 void callPrint(const Date& d);
-void sortExams(vector<examType>& list);
+
+int subArray(const vector<int>& list);
+int indexlargestelement(const vector<int>& list);
+void planner(const vector<examType>& exam);
 #endif

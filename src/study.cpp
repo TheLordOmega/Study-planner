@@ -7,7 +7,7 @@
 #include "score.h"
 #include "date.h"
 #include "sorting/sort.h"
-
+#include <stdexcept>
 
 using namespace std;
 
@@ -27,8 +27,15 @@ while (getline(inFile, line)) {
     getline(parts, c.answer, '|');
     getline(parts, nrevText, '|');
     getline(parts, dueText, '|');
-    c.nrev = stoi(nrevText);
-    c.due=stoi(dueText);
+
+    try {
+        c.nrev = stoi(nrevText);
+        c.due = stoi(dueText);
+    }
+    catch (invalid_argument&) {
+        cout << "Skipped a broken line: " << line << "\n";
+        continue;
+    }
     cards.push_back(c);
 }
 return cards;
@@ -76,9 +83,9 @@ void study(vector<Card> &cards)
                 } else {
                     cout << "Incorrect, answer was: "
                         << c.answer  << endl;
+                    wrong.addQueue(&c);
                     c.nrev = 1;
                 }
-                wrong.addQueue(&c);
                 c.due = day + c.nrev;
                 cout << "Next review in " << c.nrev << "days " << (today() + c.nrev) << "\n\n";
         }

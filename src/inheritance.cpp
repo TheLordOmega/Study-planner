@@ -1,12 +1,11 @@
 #include "date.h"
 #include "inheritance.h"
-#include <algorithm>
 #include <iostream>
 #include <string>
 #include <fstream>
 #include <vector>
 #include "sorting/sort.h"
-#include "sorting/broken.h""
+#include "sorting/broken.h"
 using namespace std;
 
 
@@ -18,7 +17,7 @@ string examType::text() const{
 void examType::setExam(string subject, int Day, int month, int year)
 {
     if (month < 1 || month >12 || year < 2000
-        || year > 2100 || Day > Date(1, month, year).daysmonth())
+        || year > 2100 || Day < 1 || Day > Date(1, month, year).daysmonth())
     {throw nDate();}
     Date::setDate(Day, month, year);
     subj =subject;
@@ -62,7 +61,7 @@ istream& operator>> (istream& isObject, examType& exam)
 void showExam(const vector<examType>& exam)
 {
     for (const examType& e: exam)
-        cout << e.text() << "(in" << e.dayssince2000() -today().dayssince2000() << "days ";
+        cout << e.text() << "(in" << e.dayssince2000() -today().dayssince2000() << "days \n";
 };
 
 void addExam(vector<examType>& exam) {
@@ -77,15 +76,11 @@ void addExam(vector<examType>& exam) {
     try {
         e.setExam(subject, day, month, year);
         exam.push_back(e);
-        selsort(exam);
+        quickSort(exam);
         cout <<"added \n";
-        c.nrev = stoi(nrevText);
-        c.due = stoi(dueText);
     }
     catch(nDate badDate) {
     cout << badDate.what() << endl;
-    cout << "skipped a broken line : " << line << endl;
-    continue;
     };
 }
 
@@ -100,7 +95,7 @@ vector<examType> loadexam(string fileName)
     return exam;
 }
 
-void saveExam(const vector<examType>& exam, string fileName){
+void saveexam(const vector<examType>& exam, string fileName){
     ofstream outFile(fileName);
     for (const examType& e: exam)
     outFile << e << "\n";
@@ -110,25 +105,6 @@ void saveExam(const vector<examType>& exam, string fileName){
 void callPrint(const Date& d)
 {
     cout << d.text();
-}
-
-
-void initializeArray(int list[], int listSize)
-{
-    for (int index = 0; index < listSize; index++)
-        list[index] = 0;
-}
-
-void fillArray(int list[], int listSize)
-{
-    for (int index = 0; index < listSize; index++)
-        cin >> list[index];
-}
-
-void printArray(const int list[], int listSize)
-{
-    for (int index = 0; index < listSize; index++)
-        cout << list[index] << " ";
 }
 
 int sumArray(const vector<int>& list)
@@ -142,21 +118,12 @@ int sumArray(const vector<int>& list)
 
 int indexLargestElement(const vector<int>& list)
 {
-    int listSize = list.max_size();
+    int listSize = list.size();
     int maxIndex = 0;
     for (int index = 1; index< listSize; index++)
         if(list[maxIndex] < list[index])
             maxIndex = index;
     return maxIndex;
-}
-
-void copyArray(int list1[], int src, in list2[], int tar, int numOfElements)
-{
-    for (int index = src; index < src + numOfElements; index++)
-    {
-        list2[tar] = list1[index];
-        tar++;
-    }
 }
 
 void planner(const vector<examType>& exam) {
@@ -173,7 +140,7 @@ void planner(const vector<examType>& exam) {
     vector<int> weights;
     for (const examType& e: exam)
     {
-        int daysleft = e.dayssince2000() - today(),dayssince2000();
+        int daysleft = e.dayssince2000() - today().dayssince2000();
         if (daysleft < 1)
             daysleft =1;
         weights.push_back(1000/daysleft +1);

@@ -15,7 +15,7 @@ int main()
 {
     vector<Card> cards = loadCards("cards.txt");
     vector<examType> exam  = loadexam("exam.txt");
-    selsort(exam);
+    quickSort(exam);
     stackType<Card> deleted(50);
     deleteCard(cards, deleted);
 
@@ -32,6 +32,8 @@ int main()
     cout << "Today: " ;
     callPrint(today()) ;
     cout << endl;
+    cout << "Streak: " << streak() << "day(s) \n";
+
 
     int menu = 1;
     while (menu !=0) {
@@ -52,7 +54,7 @@ int main()
     addCard(cards);
         break;
     case 4:
-        deleteCard(cards);
+        deleteCard(cards, deleted);
         break;
     case 5:
         editCard(cards);
@@ -66,7 +68,7 @@ int main()
     case 8:
     {
         vector<Card> bySubject =cards;
-        selsort(bySubject);
+        quickSort(bySubject);
         printd(bySubject);
         break;
     }
@@ -91,5 +93,3 @@ int main()
         }
     }
 }
-
-cout << "Streak: " << streak() << "day(s) \n";

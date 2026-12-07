@@ -32,7 +32,7 @@ class stackType
         int stackTop;
         Type *list;
 
-        void copyStack(const stack<Type>& otstack);
+        void copyStack(const stackType<Type>& otstack);
 };
 template <class Type>
 void stackType<Type>::initializeStack()
@@ -82,11 +82,10 @@ stackType<Type>::stackType(int stacksize)
     {
         cout << "size of array must be positive \n creating array size 100 \n" ;
         maxStackSize = 100;
-    } else {
-        maxStackSize = stacksize;
+    } else
+            maxStackSize = stacksize;
         stackTop = 0;
         list = new Type[maxStackSize];
-    }
 }
 template <class Type>
 stackType<Type>::~stackType()
@@ -95,10 +94,10 @@ stackType<Type>::~stackType()
 }
 
 template <class Type>
-void stackType<Type>::copyStack(const stack<Type>& otstack)
+void stackType<Type>::copyStack(const stackType<Type>& otstack)
 {
     delete [] list;
-    maxStackSize = otstack.maxStacksize;
+    maxStackSize = otstack.maxStackSize;
     stackTop = otstack.stackTop;
     list = new Type[maxStackSize];
 

@@ -3,6 +3,7 @@
 
 
 void focusTimer();
+void weekTable();
 int streak();
 
 #endif

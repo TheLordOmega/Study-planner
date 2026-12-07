@@ -7,7 +7,7 @@
 #include <sstream>
 #include <vector>
 #include <string>
-
+#include <iomanip>
 
 #include "date.h"
 void focusTimer()
@@ -28,12 +28,12 @@ void focusTimer()
     cout << "Done! take a break.\n";
 
     ofstream outData;
-    outData.open("firstProg.out", ios::app);
+    outData.open("study.log", ios::app);
     outData << today().dayssince2000() << "|" << subject  << "|" << minutes  << endl;
 }
 
 
-void realog(vector<int>& days, vector<string>& subjects, vector<int>& minutes)
+void readlog(vector<int>& days, vector<string>& subjects, vector<int>& minutes)
 {
     ifstream inFile("study.log");
     string line;
@@ -50,46 +50,22 @@ void realog(vector<int>& days, vector<string>& subjects, vector<int>& minutes)
     }
 }
 
+const int nb_rows = 7;
+const int nb_col = 5;
+
 void weekTable() {
+    int matrix[nb_rows][nb_col];
+    int row,col,sum;
     //initialization
-    int row = 4;
     for (row = 0; row < nb_rows; row++)
         for (col = 0; col < nb_col; col++)
             matrix[row][col] =0 ;
 
-
-    for (row = 0; row < nb_rows; row++)
-    {
-        for (col = 0; col < nb_col; col++)
-        {
-            cout << setw(5) << matrix[row][col] << "  \n";
-        }
-    }
-    sum =0;
-    row = 4;
-    for (col = 0l col < nb_col; col++)
-        sum = sum + matrix[row][col];
-
-
-    for (row =0; row < nb_rows; row++){
-        sum = 0;
-        for (col = 0; col < nb_col; col++)
-            sum = sum + matrix[row][col];
-        cout << "Sum of row" << row + 1 << "=" << sum <<endl;
-    }
-
-    for (col = 0; col < nb_col; col++)
-    {
-        sum =0;
-        for (row = 0; row < nb_rows; row++)
-            sum = sum + matrix[row][col];
-         cout << "sum od column" << col + 1 << "=" << sum << "\n";
-    }
     vector<int> days, minutes;
     vector<string> subjects, columns;
     readlog(days, subjects, minutes);
     int today2000 = today().dayssince2000();
-    for (int i=0; i < (int)days,size(); i++)
+    for (int i=0; i < (int)days.size(); i++)
     {
         row = today2000 -days[i];
         if (row< 0|| row >= nb_rows)
@@ -100,12 +76,39 @@ void weekTable() {
         {
             if(col == nb_col)
                 continue;
-            column.push_back(subjects[i]);
+            columns.push_back(subjects[i]);
         }
         matrix[row][col] = matrix[row][col] + minutes[i];
     }
     int used = columns.size();
+
+    cout << "              ";
+    for (col = 0; col <used; col++)
+        cout << setw(9) << columns[col];
+    cout << setw(7) << "total\n";
+
+   for (row = 0; row < nb_rows; row++) {
+       if (row==0)
+           cout << setw(7) << row << "d";
+       sum =0;
+       for (col = 0; col < used; col++)
+       {
+           cout << setw(9) << matrix[row][col];
+           sum = sum + matrix[row][col];
+       }
+       cout << setw(7) << sum << endl;
+   }
+   cout << setw(9) << "total";
+   for (col = 0; col <used ; col++)
+       {
+           sum =0;
+           for (row =0; row <nb_rows; row++)
+               sum = sum + matrix[row][col];
+           cout << setw(9) <<sum;
+       }
+   cout << endl;
 }
+
 
 bool studiedOn(const vector<int>& days, int day)
 {
@@ -120,12 +123,13 @@ bool studiedOn(const vector<int>& days, int day)
 
 int streak()
 {
+    vector<int> days, minutes;
+    vector<string> subjects;
+    readlog(days, subjects, minutes);
     int day = today().dayssince2000();
     int count = 0;
     bool isBroken;
 
-    srand(time(0));
-    num = rand() % 100;
     isBroken = false;
     while (!isBroken)
     {
